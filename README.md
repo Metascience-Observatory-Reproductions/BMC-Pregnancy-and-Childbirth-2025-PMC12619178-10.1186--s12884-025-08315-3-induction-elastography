@@ -14,7 +14,7 @@ DOI: [10.1186/s12884-025-08315-3](https://doi.org/10.1186/s12884-025-08315-3). E
 
 ## Table or Dataset
 
-The values are in the paper's only supplementary file, `12884_2025_8315_MOESM1_ESM.xlsx` ("Supplementary Material 1"; the paper gives it no caption or description), one sheet of 1,000 data rows and 21 columns: the outcome ("Natural delivery or cesarean section"), the elastography measures (hardness ratio HR, elastic contrast index ECI, strain values IOS and EOS, their ratio), cervical length, Bishop rating, fetal weight, BMI, age and ten yes/no history columns. `BMC-Pregnancy-and-Childbirth-2025-PMC12619178-10.1186--s12884-025-08315-3-induction-elastography.csv` is a transcription of it with the sheet's own column names and a `sheet_row` column (formula cells hold their cached values).
+The values are in the paper's only supplementary file, `12884_2025_8315_MOESM1_ESM.xlsx` ("Supplementary Material 1"; the paper gives it no caption or description), one sheet of 1,000 data rows and 21 columns: the outcome ("Natural delivery or cesarean section"), the elastography measures (hardness ratio HR, elastic contrast index ECI, strain values IOS and EOS, their ratio), cervical length, Bishop rating, fetal weight, BMI, age and ten yes/no history columns. The CSV in this repository is a transcription with the sheet's own column names and a `sheet_row` column (formula cells hold their cached values).
 
 What the paper says the data are:
 
@@ -38,12 +38,11 @@ for (col in cols) {
 }
 ```
 
-- **Columns and order.** Hardness ratio HR, Elastic Contrast Index (ECI), Strain value IOS, Cervical external strain value EOS, Strain ratio, Cervical length CL, Bishop rating, Fetal weight, BMI and Age use consecutive blocks of 1,000 draws, in the order of the sheet's columns B to K. The screen flagged nine of them; the Bishop rating block (an integer column) follows the same pattern and was found while rebuilding the program.
-- **Parameters.** The location and scale of every block are the mean and sample SD (n - 1) of the same column in rows 2-160, unrounded (`checks.py`, check 2). They are not round numbers, which is why the screen's fitted values looked arbitrary. The 159 first rows are not matched by the stream (screen output in `screen/`).
+- **Columns and order.** Hardness ratio HR, Elastic Contrast Index (ECI), Strain value IOS, Cervical external strain value EOS, Strain ratio, Cervical length CL, Bishop rating, Fetal weight, BMI and Age use consecutive blocks of 1,000 draws, in the order of the sheet's columns B to K. The screen flagged nine; the Bishop rating block (integers) follows the same pattern and was found while rebuilding the program.
+- **Parameters.** The location and scale of every block are the mean and sample SD (n - 1) of the same column in rows 2-160, unrounded (`checks.py`, check 2). The first 159 rows are not matched by the stream (`screen/`).
 - **Rounding.** Printed to 8 decimals (HR, BMI), 9 decimals (ECI, IOS, Strain ratio), 2 decimals (EOS, CL) or whole numbers (Bishop rating, Fetal weight, Age).
 - **Layout.** Sheet row 161 holds draw 1 of each block and row 1001 draw 841. Draw 0 and draws 842-999 of each block appear nowhere in the sheet.
-- **Derived columns.** None: in rows 161-1001 the strain ratio is its own draw and is not IOS divided by EOS.
-- **Disclosure.** The paper does not say the values were simulated or generated.
+- **Derived columns.** None: in rows 161-1001 the strain ratio is its own draw, not IOS / EOS. The paper does not say the values were simulated or generated.
 
 Run `python replay.py` (NumPy only; it carries its own copy of R's seeding and normal generator). It prints:
 
@@ -55,18 +54,16 @@ Run `python replay.py` (NumPy only; it carries its own copy of R's seeding and n
 
 ## Published vs generated values
 
-Generated values are shown as printed (rounded to the column's precision); `compare.csv` holds all 8,410 cells with the exact generator output (`<column>_published`, `<column>_generated`, `<column>_diff`). Row 164's strain ratio (0.216692931 published, 0.216692932 when rounded) is one of the 46 near-misses.
+Generated values are rounded as printed; `compare.csv` holds all 8,410 cells with the exact generator output. Row 164's strain ratio (0.216692931 published, 0.216692932 when rounded) is one of the 46 near-misses.
 
 <table>
-<tr><th rowspan="2">sheet row</th><th colspan="2">Hardness ratio HR</th><th colspan="2">Elastic Contrast Index (ECI)</th><th colspan="2">Strain value IOS of cervical opening</th><th colspan="2">Strain ratio of cervical internal and external opening</th><th colspan="2">Fetal weight</th><th colspan="2">Age</th></tr>
-<tr><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th></tr>
-<tr><td>161</td><td>46.89480388</td><td>46.89480388</td><td>2.738922634</td><td>2.738922634</td><td>0.387665</td><td>0.387665000</td><td>1.274237558</td><td>1.274237558</td><td>3253</td><td>3253</td><td>27</td><td>27</td></tr>
-<tr><td>162</td><td>71.78502068</td><td>71.78502068</td><td>3.798787043</td><td>3.798787043</td><td>0.306959206</td><td>0.306959206</td><td>1.282492911</td><td>1.282492911</td><td>3956</td><td>3956</td><td>27</td><td>27</td></tr>
-<tr><td>163</td><td>51.07849003</td><td>51.07849003</td><td>3.680358388</td><td>3.680358388</td><td>0.4894938</td><td>0.489493800</td><td>0.509884951</td><td>0.509884951</td><td>3356</td><td>3356</td><td>26</td><td>26</td></tr>
-<tr><td>164</td><td>51.89633464</td><td>51.89633464</td><td>1.173574515</td><td>1.173574515</td><td>0.381154647</td><td>0.381154647</td><td>0.216692931</td><td>0.216692932</td><td>3877</td><td>3877</td><td>37</td><td>37</td></tr>
-<tr><td>165</td><td>73.96053769</td><td>73.96053769</td><td>4.896586504</td><td>4.896586504</td><td>0.299321278</td><td>0.299321278</td><td>1.888800381</td><td>1.888800381</td><td>3011</td><td>3011</td><td>26</td><td>26</td></tr>
-<tr><td>1000</td><td>39.53132873</td><td>39.53132873</td><td>4.307244954</td><td>4.307244954</td><td>0.231934661</td><td>0.231934661</td><td>0.875233234</td><td>0.875233234</td><td>3282</td><td>3282</td><td>27</td><td>27</td></tr>
-<tr><td>1001</td><td>87.45406711</td><td>87.45406711</td><td>2.745472623</td><td>2.745472623</td><td>0.284992439</td><td>0.284992439</td><td>1.422080267</td><td>1.422080267</td><td>2723</td><td>2723</td><td>30</td><td>30</td></tr>
+<tr><th rowspan="2">sheet row</th><th colspan="2">Hardness ratio HR</th><th colspan="2">Elastic Contrast Index (ECI)</th><th colspan="2">Strain value IOS of cervical opening</th><th colspan="2">Strain ratio of cervical internal and external opening</th><th colspan="2">Age</th></tr>
+<tr><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th><th>published</th><th>generated</th></tr>
+<tr><td>161</td><td>46.89480388</td><td>46.89480388</td><td>2.738922634</td><td>2.738922634</td><td>0.387665</td><td>0.387665000</td><td>1.274237558</td><td>1.274237558</td><td>27</td><td>27</td></tr>
+<tr><td>162</td><td>71.78502068</td><td>71.78502068</td><td>3.798787043</td><td>3.798787043</td><td>0.306959206</td><td>0.306959206</td><td>1.282492911</td><td>1.282492911</td><td>27</td><td>27</td></tr>
+<tr><td>164</td><td>51.89633464</td><td>51.89633464</td><td>1.173574515</td><td>1.173574515</td><td>0.381154647</td><td>0.381154647</td><td>0.216692931</td><td>0.216692932</td><td>37</td><td>37</td></tr>
+<tr><td>1000</td><td>39.53132873</td><td>39.53132873</td><td>4.307244954</td><td>4.307244954</td><td>0.231934661</td><td>0.231934661</td><td>0.875233234</td><td>0.875233234</td><td>27</td><td>27</td></tr>
+<tr><td>1001</td><td>87.45406711</td><td>87.45406711</td><td>2.745472623</td><td>2.745472623</td><td>0.284992439</td><td>0.284992439</td><td>1.422080267</td><td>1.422080267</td><td>30</td><td>30</td></tr>
 </table>
 
 ## Supporting observations (`python checks.py`)
@@ -78,7 +75,7 @@ Generated values are shown as printed (rounded to the column's precision); `comp
 5. **Outcome column.** It is 0 in 899 rows and 1 in 101 rows, and all 101 ones are consecutive rows 901-1001. The paper reports success in 715 (71.5%) and failure in 285 (28.5%) (Results). The sheet does not say which code means what (check 6).
 6. **The paper's tables do not match the sheet.** No mean ± SD in Tables 1 and 2 equals the sheet's value for all rows or for either outcome code (for example Table 2 HR 46.9 ± 13.6 and 54.1 ± 10.6, sheet 50.19 ± 13.74). Table 2 gives IOS/EOS as 0.34 ± 0.10 while the sheet's strain ratio averages 1.009. The percentages in Table 1 imply groups of about 113 and 45 women, not 715 and 285 (check 7).
 7. **The model is not supported by the sheet.** A logistic regression of the outcome code on Bishop, CL, HR and ECI over all 1,000 rows gives standardised z values between -0.96 and 0.32 and an in-sample AUC of 0.53; the paper reports AUC 0.79 (95% CI 0.71-0.85) (check 11).
-8. **Yes/no columns.** In rows 161-1001 these hold 0 to 7 ones each, against 48 ones for progesterone use in rows 2-160 (check 8).
+8. **Yes/no columns.** Rows 161-1001 hold 0 to 7 ones per column; rows 2-160 hold 48 ones for progesterone use alone (check 8).
 
 ## Not explained
 
@@ -86,13 +83,13 @@ Generated values are shown as printed (rounded to the column's precision); `comp
 - **Why draw 0 and draws 842-999 are not used**, and why the generated rows start at row 161.
 - **The yes/no columns** of rows 161-1001 (cervical surgery, cerclage, smoking, progesterone, drug use, uterine development, pregnancy method) are not reproduced by seed 123: no window of its first 40,000 uniform or 20,000 normal draws separates the ones from the zeros (check 9; columns with fewer than 3 ones cannot be tested). The three constant columns (pregnancy history, birth history, premature birth history) carry no information, and the outcome column (one run of 101 ones) was not tested.
 - **Rows 2-160.** No generator in the screen's index matches them (169 sequences, no hits, `screen/rows_2_160_numeric_columns.screen.json`). This repository says nothing about where they come from.
-- **Tables 1-3 and the sheet** cannot be reconciled (observations 5-7); which data the paper's analysis used is not known.
+- **Tables 1-3 and the sheet** cannot be reconciled (observations 5-7).
 
 ## Open checks
 
-- An earlier version of the work (thesis, preprint, conference paper) by the authors was not searched for.
-- The raw data the Data availability statement offers have not been requested; they would show whether rows 161-1001 exist outside the spreadsheet.
-- The cause of the 46 near-misses could be settled with the authors' original code or the unrounded first-row values.
+- No earlier version of the work (thesis, preprint, conference paper) was searched for.
+- The raw data offered in the Data availability statement have not been requested.
+- The 46 near-misses could be settled with the authors' original code or unrounded first-row values.
 
 ## Status
 
@@ -126,7 +123,6 @@ The repository documents a reproducible numerical match and does not establish h
 - R's default `rnorm` ("Inversion") uses two 32-bit Mersenne-Twister words per normal draw, so a 1,000-draw block spans 2,000 words. The screen labels the nine flagged blocks `r_mt:normal:even`, seed 123, stream positions 1-841, 1001-1841, ..., 9001-9841 (0-based normal draws; no uniform draw precedes the first normal).
 - `replay.py` rebuilds `set.seed(123)` itself (R's 69069 linear-congruential scrambling of the seed into the 624-word state), takes `random_raw` words from NumPy's MT19937, scales them by 2^-32 and inverts with Wichura's AS241 `qnorm`; its counts equal those of `replay.R`.
 - The generated kit in `rngdetect_replay_kit/` replays the nine flagged blocks with the screen's fitted, rounded mean and SD, so it reports 7,346 of 7,568 cells (222 more within one unit of the last printed digit). With the exact mean and SD of rows 2-160, `replay.py` reproduces 8,364 of the 8,410 cells of the ten columns; the 46 left are the near-misses above.
-- A cell counts as reproduced when |published - generated| is at most half a unit of the column's last printed digit.
 
 <!-- rngdetect-kit:start -->
 ## Generator details
@@ -161,7 +157,7 @@ cover the rest of the reproduction.
 | file | contents |
 |---|---|
 | `README.md` | this write-up |
-| `BMC-Pregnancy-and-Childbirth-2025-PMC12619178-10.1186--s12884-025-08315-3-induction-elastography.csv` | the sheet, transcribed (1,000 rows, paper's column names, plus `sheet_row`) |
+| `BMC-Pregnancy-and-Childbirth-2025-PMC12619178-10.1186--s12884-025-08315-3-induction-elastography.csv` | the sheet, transcribed (paper's column names, plus `sheet_row`) |
 | `replay.py` | regenerates the 8,410 cells with NumPy only; writes `compare.csv`; exits non-zero on a miss |
 | `replay.R` | the same recipe in base R |
 | `checks.py` | the numbered checks above (needs `replay.py`; reads `sources/` for the formula count if present) |
