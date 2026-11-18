@@ -12,6 +12,10 @@
 Neifang Wei, Zhiyun Wang. "Multivariate analysis of determinants and development of a predictive algorithm for successful labor induction in nulliparous women". *BMC Pregnancy and Childbirth* 2025, 25:1207.
 DOI: [10.1186/s12884-025-08315-3](https://doi.org/10.1186/s12884-025-08315-3). Europe PMC: [PMC12619178](https://europepmc.org/article/PMC/PMC12619178).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Table or Dataset
 
 The values are in the paper's only supplementary file, `12884_2025_8315_MOESM1_ESM.xlsx` ("Supplementary Material 1"; the paper gives it no caption or description), one sheet of 1,000 data rows and 21 columns: the outcome ("Natural delivery or cesarean section"), the elastography measures (hardness ratio HR, elastic contrast index ECI, strain values IOS and EOS, their ratio), cervical length, Bishop rating, fetal weight, BMI, age and ten yes/no history columns. The CSV in this repository is a transcription with the sheet's own column names and a `sheet_row` column (formula cells hold their cached values).
@@ -178,7 +182,3 @@ cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
 **Funding stated** (Funding). "This study did not receive funding from any source, commercial or otherwise."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
